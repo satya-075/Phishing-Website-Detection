@@ -1,0 +1,293 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* Background */
+
+.background{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background-image:url("background.jfif");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    filter:blur(3px);
+
+    transform:scale(1.09);
+
+    z-index:-2;
+
+}
+
+/* Dark Overlay */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.45);
+
+    z-index:-1;
+
+}
+
+/* Body */
+
+body{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+}
+
+/* Glass Card */
+
+.container{
+
+    width:480px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.30);
+
+    box-shadow:
+        0 0 20px rgba(0,255,255,0.25),
+        0 10px 40px rgba(0,0,0,0.60);
+
+    text-align:center;
+
+}
+
+/* Heading */
+
+h1{
+
+    color:white;
+
+    margin-bottom:30px;
+
+    font-size:36px;
+
+    text-shadow:
+        0 0 8px #00d9ff,
+        0 0 20px #00d9ff;
+
+}
+
+/* Input */
+
+input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:16px;
+
+    box-shadow:0 0 15px rgba(255,255,255,0.15);
+
+}
+
+/* Button */
+
+button{
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 0 18px rgba(13,110,253,.4);
+
+}
+
+button:hover{
+
+    background:#0056d2;
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 28px #00bfff;
+
+}
+
+
+/* Safe Result */
+
+.safe{
+
+    margin-top:20px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#d4edda;
+
+    color:#155724;
+
+    border:2px solid #28a745;
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    animation:fadeIn .5s ease;
+
+}
+
+/* Phishing Result */
+
+.phishing{
+
+    margin-top:20px;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:#f8d7da;
+
+    color:#721c24;
+
+    border:2px solid #dc3545;
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    animation:fadeIn .5s ease;
+
+}
+
+/* Result Description */
+
+.safe p,
+.phishing p{
+
+    margin-top:6px;
+
+    font-size:14px;
+
+    font-weight:normal;
+
+    line-height:1.4;
+
+}
+
+/* Result Heading */
+
+.safe h2,
+.phishing h2{
+
+    font-size:24px;
+
+    margin-bottom:5px;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+/* Confidence Percentage */
+
+.confidence{
+
+    margin-top:10px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    color:white;
+
+    text-shadow:0 0 5px rgba(0,0,0,0.4);
+
+}
+.confidence{
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.reason-box{
+    margin-top:15px;
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    text-align:left;
+}
+
+.reason-box h3{
+    margin-bottom:10px;
+}
+
+.reason-box p{
+    margin:6px 0;
+}

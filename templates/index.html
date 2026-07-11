@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Website Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <h1>🛡️ Phishing Website Detection</h1>
+
+        <form action="/predict" method="POST">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter Website URL"
+                value="{{ url if url else '' }}"
+                required>
+
+            <br><br>
+
+            <button type="submit">
+                🔍 Check Website
+            </button>
+
+        </form>
+
+       {% if prediction %}
+
+<div class="{{ css_class }}">
+
+    <h2>{{ prediction }}</h2>
+
+    <p class="confidence">
+        Confidence : {{ confidence }}%
+    </p>
+
+    {% if reasons %}
+    <div class="reason-box">
+        <h3>Reason</h3>
+
+        {% for reason in reasons %}
+            <p>{{ reason }}</p>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+    </div>
+
+</body>
+
+</html>
